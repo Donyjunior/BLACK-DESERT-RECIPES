@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de Consumíveis — Black Desert Online (SA)</title>
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS E RESET (TEMA ESCURO RPG - 100% AUTOCONTIDO)
+       ========================================================================== */
+    :root {
+      --bg-body: #0f1117;
+      --bg-card: #171a23;
+      --bg-surface: #1d212d;
+      --bg-elevated: #232837;
+      --border-color: #2a3040;
+      --border-strong: #3a4258;
+      --text-main: #e6eaf2;
+      --text-muted: #9aa4b8;
+      --gold: #d4a853;
+      --gold-dim: rgba(212, 168, 83, 0.14);
+      --gold-border: rgba(212, 168, 83, 0.35);
+
+      /* Culinária (Âmbar / Laranja) */
+      --cook-color: #f59e0b;
+      --cook-bg: rgba(245, 158, 11, 0.13);
+      --cook-border: rgba(245, 158, 11, 0.36);
+
+      /* Alquimia (Azul / Ciano) */
+      --alch-color: #38bdf8;
+      --alch-bg: rgba(56, 189, 248, 0.13);
+      --alch-border: rgba(56, 189, 248, 0.36);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --transition: 0.2s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       CONTAINER PRINCIPAL
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+
+    /* ==========================================================================
+       CABEÇALHO E CONTROLES
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(145deg, #171a23 0%, #12151e 100%);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title-wrap h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      color: #ffffff;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag-offline {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .hero-subtitle {
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 780px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      min-width: 220px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-body);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 36px 11px 36px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.16);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .search-clear:hover {
+      color: #ffffff;
+      background: var(--bg-elevated);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--gold);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4a853 0%, #b78932 100%);
+      color: #111318;
+      border-color: #e3be72;
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      color: #0b0d12;
+      border-color: #f0d08a;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .filter-btn.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .results-bar {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SEÇÕES E TÍTULOS
+       ========================================================================== */
+    .section-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 14px;
+    }
+
+    .section-title-row h2 {
+      font-size: 1.25rem;
+      color: var(--gold);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       TABELA PRINCIPAL
+       ========================================================================== */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    th {
+      padding: 13px 14px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .col-num {
+      width: 44px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .col-name {
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .col-effects {
+      min-width: 280px;
+      max-width: 420px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    /* Badges de Profissão */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-cook {
+      background: var(--cook-bg);
+      color: var(--cook-color);
+      border: 1px solid var(--cook-border);
+    }
+
+    .badge-alch {
+      background: var(--alch-bg);
+      color: var(--alch-color);
+      border: 1px solid var(--alch-border);
+    }
+
+    /* ==========================================================================
+       CARDS DE FLUXOGRAMAS INTERATIVOS
+       ========================================================================== */
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .recipe-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      scroll-margin-top: 20px;
+    }
+
+    .recipe-card.cook-card {
+      border-left: 4px solid var(--cook-color);
+    }
+
+    .recipe-card.alch-card {
+      border-left: 4px solid var(--alch-color);
+    }
+
+    .recipe-card.highlight-pulse {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.35), var(--shadow);
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      background: var(--bg-surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .recipe-card.collapsed .card-header {
+      border-bottom: none;
+    }
+
+    .recipe-card.collapsed .card-body {
+      display: none;
+    }
+
+    .card-header-left {
+      flex: 1 1 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      font-size: 0.78rem;
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+
+    .recipe-card.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .card-num {
+      background: var(--gold);
+      color: #111318;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .card-header h3 {
+      font-size: 1.12rem;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .card-meta strong {
+      color: var(--text-main);
+    }
+
+    .effects-box {
+      padding: 9px 12px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .effects-box strong {
+      color: var(--gold);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .tree-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* ==========================================================================
+       ÁRVORE VISUAL HIERÁRQUICA (FLUXOGRAMA EM CSS PURO)
+       ========================================================================== */
+    .tree-root-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .tree-list {
+      list-style: none;
+      margin-left: 14px;
+      padding-left: 18px;
+      border-left: 2px solid var(--border-strong);
+    }
+
+    .tree-item {
+      position: relative;
+      margin: 6px 0;
+    }
+
+    .tree-item::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 15px;
+      width: 16px;
+      height: 2px;
+      background: var(--border-strong);
+    }
+
+    .tree-node {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-size: 0.87rem;
+      color: var(--text-main);
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .tree-node.has-children {
+      cursor: pointer;
+      border-color: var(--border-strong);
+    }
+
+    .tree-node.has-children:hover {
+      background: var(--bg-elevated);
+      border-color: var(--gold);
+    }
+
+    .tree-node.search-hit {
+      border-color: var(--gold);
+      background: rgba(212, 168, 83, 0.16);
+      box-shadow: 0 0 0 1px rgba(212, 168, 83, 0.35);
+    }
+
+    .node-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--bg-body);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .tree-item.node-collapsed > .tree-list {
+      display: none;
+    }
+
+    .node-qty {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .node-note {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .node-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: #b7c2d6;
+      font-size: 0.77rem;
+      line-height: 1.35;
+    }
+
+    .recipe-ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .recipe-ref-link:hover {
+      background: var(--gold);
+      color: #111318;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       NOTAS PRÁTICAS NO RODAPÉ
+       ========================================================================== */
+    .notes-section {
+      margin-top: 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .notes-section h2 {
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .note-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .note-box strong {
+      display: block;
+      color: #ffffff;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    /* ==========================================================================
+       BOTÃO FLUTUANTE VOLTAR AO TOPO E TOAST
+       ========================================================================== */
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity var(--transition), transform var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #1d212d;
+      color: #ffffff;
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 18px 16px;
+      }
+      .card-header {
+        padding: 14px 16px;
+      }
+      .card-body {
+        padding: 16px 12px;
+      }
+      .tree-list {
+        margin-left: 8px;
+        padding-left: 14px;
+      }
+      .tree-item::before {
+        left: -14px;
+        width: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="topo">
+    <!-- CABEÇALHO -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-title-wrap">
+          <h1>
+            Guia de Consumíveis — Black Desert Online (SA)
+            <span class="tag-offline">100% Offline</span>
+          </h1>
+          <p class="hero-subtitle">
+            Tabela completa dos 15 consumíveis mais utilizados de <strong>Culinária</strong> e <strong>Alquimia</strong>, com efeitos detalhados e fluxogramas hierárquicos interativos de todas as sub-receitas.
+          </p>
+        </div>
+        <button type="button" class="btn btn-gold" id="btnDownload">
+          &#128190; Baixar index.html (Offline / Publicar)
+        </button>
+      </div>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Buscar por nome do item, efeito, ingrediente ou local de aquisição (ex: Velia, Behr, Seiva, Leite)..."
+            autocomplete="off"
+          />
+          <button type="button" id="searchClear" class="search-clear" title="Limpar busca">&#10005;</button>
+        </div>
+
+        <div class="btn-group" role="group" aria-label="Filtrar por profissão">
+          <button type="button" class="btn filter-btn active" data-filter="all">Todos (15)</button>
+          <button type="button" class="btn filter-btn" data-filter="Culinária">&#127858; Culinária (6)</button>
+          <button type="button" class="btn filter-btn" data-filter="Alquimia">&#9879;&#65039; Alquimia (9)</button>
+        </div>
+      </div>
+
+      <div class="results-bar" id="resultsBar">Exibindo todos os 15 consumíveis.</div>
+    </header>
+
+    <!-- TABELA PRINCIPAL -->
+    <section id="tabela-principal">
+      <div class="section-title-row">
+        <h2>&#128220; Tabela Resumo dos 15 Consumíveis</h2>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-num">#</th>
+                <th>Consumível</th>
+                <th>Profissão</th>
+                <th>Uso Principal</th>
+                <th>Efeitos Principais</th>
+                <th>Fluxograma</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLUXOGRAMAS INTERATIVOS -->
+    <section id="fluxogramas">
+      <div class="section-title-row">
+        <h2>&#127795; Fluxogramas Interativos de Receitas</h2>
+        <div class="btn-group">
+          <button type="button" class="btn btn-sm" id="btnExpandAll">&#43; Expandir Todos</button>
+          <button type="button" class="btn btn-sm" id="btnCollapseAll">&#8722; Recolher Todos</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsContainer"></div>
+    </section>
+
+    <!-- NOTAS PRÁTICAS -->
+    <footer class="notes-section">
+      <h2>&#128161; Notas Práticas de Alquimia e Culinária (Servidor SA)</h2>
+      <div class="notes-grid">
+        <div class="note-box">
+          <strong>Simplificação de Alquimia</strong>
+          Após a atualização de unificação de itens, todos os antigos vestígios foram unificados no <em>Vestígio da Natureza</em> e todas as frutas de alquimia na <em>Fruta da Natureza</em>.
+        </div>
+        <div class="note-box">
+          <strong>Produção em Lote (Alquimia Simples - L)</strong>
+          Para fabricar em grande volume (10x ou 100x de uma vez), utilize <em>Essência de Ibellab</em> (10k prata em Vendedores de Materiais / Gerentes da Lua Minguante, para elixires e perfumes) ou <em>Lágrima da Lua do Anoitecer</em> (300k prata nos Gerentes da Lua Minguante, para fármacos).
+        </div>
+        <div class="note-box">
+          <strong>Substituições de Ingredientes</strong>
+          Enquanto <em>Seivas de Árvore</em> geralmente exigem a espécie exata da receita, muitos <em>Sangues</em> (como Lobo, Urso, Javali e Rinoceronte), <em>Carnes</em> e <em>Grãos</em> aceitam substitutos da mesma categoria na proporção 1:1.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BOTÃO FLUTUANTE VOLTAR AO TOPO -->
+  <a href="#topo" class="btn btn-gold back-to-top" id="btnTop" title="Voltar ao topo">&#8593; Topo</a>
+
+  <!-- NOTIFICAÇÃO TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         MATÉRIAS-PRIMAS (NÓS FOLHA: APENAS COMPRA EM NPC/MERCADO OU COLETA/DROP)
+         ======================================================================== */
+      const RAW_LOCS = {
+        "Tempero de Cron": "Compra: NPC Vendedor de Culinária (Velia/Heidel/Calpheon) por 300k prata",
+        "Lágrima da Lua do Anoitecer": "Compra: Gerentes da Lua Minguante (Klau em Velia, Stee em Heidel, Lajee em Calpheon) por 300k prata (24h)",
+        "Sal": "Compra: NPC Vendedor de Culinária (20 prata)",
+        "Açúcar": "Compra: NPC Vendedor de Culinária (20 prata)",
+        "Água Mineral": "Compra: NPC Vendedor de Culinária (30 prata)",
+        "Azeite": "Compra: NPC Vendedor de Culinária (40 prata)",
+        "Óleo de Cozinha": "Compra: NPC Vendedor de Culinária (20 prata)",
+        "Óleo de Fritura": "Compra: NPC Vendedor de Culinária (40 prata)",
+        "Vinho de Cozinha": "Compra: NPC Vendedor de Culinária (40 prata)",
+        "Agente de Fermentação": "Compra: NPC Vendedor de Culinária (20 prata)",
+        "Base de Molho": "Compra: NPC Vendedor de Culinária (40 prata)",
+        "Grão": "Compra: Mercado Central | Coleta/Nós: Fazenda Bartali/Loggia/Toscani (Velia), Plantação Norte de Trigo (Calpheon)",
+        "Teff": "Compra: Mercado Central | Nós: Oásis Ibellab / Plantação de Valência",
+        "Carne": "Compra: Mercado Central | Coleta: Faca de Açougueiro em Lobos (Velia) ou Ovelhas (Montanha dos Carneiros / Heidel)",
+        "Carne de Frango": "Compra: Mercado Central | Nós: Fazenda Bartali e Fazenda Finto (Velia)",
+        "Carne de Escorpião": "Compra: Mercado Central | Coleta: Escorpiões no Deserto de Valência / Bazar Grão de Areia",
+        "Carne de Leão": "Compra: Mercado Central | Coleta: Leões ao norte do Porto de Ancado (Valência)",
+        "Ovo": "Compra: Mercado Central | Nós: Fazenda Bartali e Fazenda Finto (Velia)",
+        "Leite": "Compra: Mercado Central | Coleta: Ordenha na Fazenda Finto/Falres/Rancho Stone Tail, Troca de Prato da Bruxa (Liana) ou Feno em cercas",
+        "Legume": "Compra: NPC Milano Belucci (Calpheon) / Mercado Central | Cultivo em cercas",
+        "Fruta": "Compra: NPC Milano Belucci (Calpheon) / Mercado Central | Cultivo em cercas",
+        "Figo": "Compra: Mercado Central | Nó: Fazenda Kasula (Mediah) ou Cultivo",
+        "Coco": "Compra: Mercado Central | Nós: Arehaza (Valência)",
+        "Pimenta": "Compra: NPC Milano Belucci (Calpheon) / Mercado Central | Cultivo em cercas",
+        "Cebola": "Compra: NPC Milano Belucci (Calpheon) / Mercado Central | Cultivo em cercas (sementes em Ahr/Hunt) ou Enxada perto de Calpheon",
+        "Noz-moscada": "Compra: Mercado Central | Nós: Plantação de Valência",
+        "Tâmara": "Compra: Mercado Central | Nós: Floresta de Palmeiras (Valência)",
+        "Mel de Cozinha": "Compra: Mercado Central | Nó: Fazenda Alejandro (Heidel) ou Caça de Colmeias",
+        "Flor / Erva": "Compra: Mercado Central | Coleta com Enxada (Behr/Calpheon) ou Cultivo",
+        "Peixe Fresco": "Compra: Mercado Central | Pesca em Velia, rios/costas ou Nós de Pesca",
+        "Molusco / Crustáceo": "Compra: Mercado Central | Coleta subaquática (Ilha Iliya/Margoria) ou Pesca",
+        "Frutos do Mar": "Compra: Mercado Central | Pesca / Coleta marinha",
+        "Garrafa de Água de Rio": "Coleta: Usar Garrafa Vazia (Vendedor de Materiais) em qualquer rio | Compra: Mercado Central",
+        "Cristal Mágico Comum": "Compra: Mercado Central | Drop em spots de grind",
+        "Erva Selvagem": "Compra: Mercado Central | Coleta com Enxada em Behr / Olvia",
+        "Azaleia Prateada": "Compra: Mercado Central | Nó: Fazenda Lynch ou Coleta com Enxada",
+        "Erva Seca": "Compra: Mercado Central | Coleta com Enxada em Behr / Calpheon ou Cultivo",
+        "Erva-do-amanhecer": "Compra: Mercado Central | Coleta com Enxada em Behr / Calpheon ou Cultivo",
+        "Erva-prata": "Compra: Mercado Central | Coleta com Enxada em Behr / Calpheon ou Cultivo",
+        "Cogumelo da Fortuna": "Compra: Mercado Central | Coleta: Floresta Polly (Kamasylvia) ou Cultivo",
+        "Cogumelo Fantasma": "Compra: Mercado Central | Coleta: Floresta Polly (Kamasylvia) ou Cultivo",
+        "Cogumelo do Céu": "Compra: Mercado Central | Coleta: Floresta Polly (Kamasylvia) ou Cultivo",
+        "Cogumelo": "Compra: Mercado Central | Coleta: Floresta Polly (Kamasylvia) ou Cultivo",
+        "Seiva de Pinheiro": "Compra: Mercado Central | Coletor de Líquidos em Pinheiros (Serendia/Mina) ou Nós",
+        "Seiva de Bordo": "Compra: Mercado Central | Coletor de Líquidos em Bordos ou Nó Floresta de Bordo",
+        "Seiva de Bétula": "Compra: Mercado Central | Coletor de Líquidos em Bétulas (Trent/Calpheon) ou Nós",
+        "Seiva de Cedro": "Compra: Mercado Central | Coletor de Líquidos em Cedros (Trent/Calpheon) ou Nó Floresta de Cedro",
+        "Seiva de Freixo": "Compra: Mercado Central | Coletor de Líquidos em Freixos (Balenos/Velia) ou Nó Floresta de Balenos / Caverna dos Goblins",
+        "Sangue de Lobo": "Compra: Mercado Central | Coletor de Líquidos em Lobos (Velia/Olvia) ou Rinocerontes/Ursos/Javalis",
+        "Sangue de Raposa": "Compra: Mercado Central | Coletor de Líquidos em Raposas (Velia/Olvia)",
+        "Sangue de Cervo": "Compra: Mercado Central | Coletor de Líquidos em Cervos (Behr/Trent)",
+        "Sangue de Urso": "Compra: Mercado Central | Coletor de Líquidos em Ursos (Balenos/Serendia) ou Trolls (Colina Quint)",
+        "Sangue de Lagarto": "Compra: Mercado Central | Coletor de Líquidos em Lagartos (Pântano de Serendia / Valência)",
+        "Sangue de Anão": "Compra: Mercado Central | Coletor de Líquidos em Anões/Imps/Ursos (Balenos/Serendia) ou Trolls (Colina Quint)",
+        "Pó da Escuridão": "Compra: Mercado Central | Nós de Mineração: Caverna Costeira, Fazenda Lynch, Mina de Ferro Abandonada",
+        "Pó de Chama": "Compra: Mercado Central | Nós de Mineração/Escavação: Caverna dos Goblins, Mina de Ferro",
+        "Pó do Tempo": "Compra: Mercado Central | Nós de Mineração: Mina de Ferro Abandonada, Ruínas da Fazenda Lynch",
+        "Pó da Terra": "Compra: Mercado Central | Nós de Mineração: Caverna Costeira, Fazenda Lynch",
+        "Vestígio da Natureza": "Compra: Mercado Central | Nós: Fazenda Bernianto, Ruínas Lynch, Caverna Costeira, Colina Quint, Floresta das Fadas do Dente ou Grind",
+        "Fruta da Natureza": "Compra: Mercado Central | Cultivo em cercas (colheita) ou Coleta com Enxada",
+        "Folha de Espírito": "Compra: Mercado Central | Nós de Lenha: Floresta Ente, Floresta de Balenos, Colina Quint ou Machado",
+        "Galho de Monge": "Compra: Mercado Central | Nós de Lenha: Floresta de Balenos, Colina Quint, Floresta Ente",
+        "Galho Sangrento": "Compra: Mercado Central | Nós de Lenha: Floresta Ente, Floresta de Bétula",
+        "Nó de Árvore Espiritual": "Compra: Mercado Central | Nós de Lenha: Floresta Ente, Planície de Serendia, Floresta de Balenos",
+        "Pele de Khalk Fujão": "Compra: Mercado Central | Caça em grupo ao chefe voador Khalk Fujão (Rifle de Caça + Faca de Açougueiro)"
+      };
+
+      /* ========================================================================
+         DICIONÁRIO CENTRAL DE SUB-RECEITAS (EXPANSÃO RECURSIVA COMPLETA)
+         ======================================================================== */
+      const SUB_RECIPES = {
+        /* --- PROCESSAMENTO (L) --- */
+        "Farinha": {
+          buy: "Mercado Central",
+          method: "Processamento (L) > Moagem",
+          ingredients: [{ qty: "1x", name: "Grão" }]
+        },
+        "Massa": {
+          buy: "Mercado Central",
+          method: "Processamento (L) > Agitar",
+          ingredients: [
+            { qty: "1x", name: "Farinha" },
+            { qty: "1x", name: "Água Mineral" }
+          ]
+        },
+        "Farinha de Teff": {
+          buy: "Mercado Central",
+          method: "Processamento (L) > Moagem",
+          ingredients: [{ qty: "1x", name: "Teff" }]
+        },
+        "Massa de Teff": {
+          buy: "Mercado Central",
+          method: "Processamento (L) > Agitar",
+          ingredients: [
+            { qty: "1x", name: "Farinha de Teff" },
+            { qty: "1x", name: "Água Mineral" }
+          ]
+        },
+        "Queijo": {
+          buy: "Mercado Central",
+          method: "Processamento (L) > Secagem",
+          ingredients: [{ qty: "1x", name: "Leite" }]
+        },
+        "Creme": {
+          buy: "Mercado Central",
+          method: "Processamento (L) > Agitar",
+          ingredients: [
+            { qty: "1x", name: "Leite" },
+            { qty: "1x", name: "Açúcar" }
+          ]
+        },
+        "Manteiga": {
+          buy: "Mercado Central",
+          method: "Processamento (L) > Agitar",
+          ingredients: [
+            { qty: "1x", name: "Creme" },
+            { qty: "1x", name: "Sal" }
+          ]
+        },
+        "Peixe Seco": {
+          buy: "Mercado Central",
+          method: "Processamento (L) > Secagem",
+          ingredients: [{ qty: "1x", name: "Peixe Fresco" }]
+        },
+        "Água Purificada": {
+          buy: "Mercado Central",
+          method: "Processamento (L) > Filtragem",
+          ingredients: [{ qty: "1x", name: "Garrafa de Água de Rio" }]
+        },
+        "Pó de Pedra Negra": {
+          buy: "Mercado Central",
+          method: "Processamento (L) > Moagem",
+          ingredients: [{ qty: "1x", name: "Cristal Mágico Comum" }]
+        },
+
+        /* --- CULINÁRIA INTERMEDIÁRIA --- */
+        "Pão Macio": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "6x", name: "Massa" },
+            { qty: "2x", name: "Agente de Fermentação" },
+            { qty: "2x", name: "Ovo" },
+            { qty: "3x", name: "Leite" }
+          ]
+        },
+        "Pão de Teff": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "5x", name: "Farinha de Teff" },
+            { qty: "3x", name: "Água Mineral" },
+            { qty: "2x", name: "Agente de Fermentação" },
+            { qty: "2x", name: "Sal" }
+          ]
+        },
+        "Molho Vermelho": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Carne" },
+            { qty: "2x", name: "Açúcar" },
+            { qty: "1x", name: "Base de Molho" },
+            { qty: "2x", name: "Água Mineral" }
+          ]
+        },
+        "Molho Branco": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Leite" },
+            { qty: "1x", name: "Base de Molho" },
+            { qty: "2x", name: "Vinho de Cozinha" },
+            { qty: "1x", name: "Fruta" }
+          ]
+        },
+        "Vinagre": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Grão" },
+            { qty: "1x", name: "Fruta" },
+            { qty: "1x", name: "Agente de Fermentação" },
+            { qty: "1x", name: "Açúcar" }
+          ]
+        },
+        "Essência de Licor": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Farinha" },
+            { qty: "1x", name: "Fruta" },
+            { qty: "1x", name: "Agente de Fermentação" }
+          ]
+        },
+        "Carne Grelhada": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "5x", name: "Carne" },
+            { qty: "2x", name: "Sal" },
+            { qty: "2x", name: "Azeite" }
+          ]
+        },
+        "Presunto Grelhado": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "5x", name: "Carne" },
+            { qty: "2x", name: "Sal" },
+            { qty: "2x", name: "Azeite" }
+          ]
+        },
+        "Escorpião Grelhado": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "3x", name: "Carne de Escorpião" },
+            { qty: "2x", name: "Manteiga" },
+            { qty: "3x", name: "Noz-moscada" },
+            { qty: "2x", name: "Pimenta" }
+          ]
+        },
+        "Vinho de Frutas": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Essência de Licor" },
+            { qty: "3x", name: "Fruta" },
+            { qty: "2x", name: "Água Mineral" }
+          ]
+        },
+        "Vinho de Frutas Escuras": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Vinho de Frutas" },
+            { qty: "2x", name: "Mel de Cozinha" },
+            { qty: "2x", name: "Essência de Licor" }
+          ]
+        },
+        "Chá com Cheiro": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "4x", name: "Flor / Erva" },
+            { qty: "4x", name: "Fruta" },
+            { qty: "7x", name: "Água Mineral" },
+            { qty: "3x", name: "Mel de Cozinha" }
+          ]
+        },
+        "Chá de Sute": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "2x", name: "Chá com Cheiro" },
+            { qty: "3x", name: "Leite" },
+            { qty: "2x", name: "Manteiga" },
+            { qty: "1x", name: "Sal" }
+          ]
+        },
+        "Cerveja": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          refId: 4,
+          ingredients: [
+            { qty: "5x", name: "Grão", note: "(Trigo, Cevada, Batata, Batata-Doce ou Milho)" },
+            { qty: "6x", name: "Água Mineral" },
+            { qty: "2x", name: "Agente de Fermentação" },
+            { qty: "1x", name: "Açúcar" }
+          ]
+        },
+        "Peixe Defumado": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Peixe Fresco" },
+            { qty: "1x", name: "Sal" },
+            { qty: "2x", name: "Azeite" }
+          ]
+        },
+        "Croquete de Carne": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "8x", name: "Carne" },
+            { qty: "5x", name: "Farinha" },
+            { qty: "2x", name: "Ovo" },
+            { qty: "2x", name: "Queijo" },
+            { qty: "4x", name: "Óleo de Fritura" }
+          ]
+        },
+        "Queijo Gratinado": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "5x", name: "Massa" },
+            { qty: "4x", name: "Legume" },
+            { qty: "3x", name: "Queijo" },
+            { qty: "3x", name: "Molho Vermelho" },
+            { qty: "1x", name: "Carne Grelhada" }
+          ]
+        },
+        "Salteado de Legumes": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "5x", name: "Legume" },
+            { qty: "2x", name: "Pimenta" },
+            { qty: "2x", name: "Azeite" },
+            { qty: "1x", name: "Sal" }
+          ]
+        },
+        "Sanduíche de Presunto": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "2x", name: "Pão Macio" },
+            { qty: "2x", name: "Presunto Grelhado" },
+            { qty: "4x", name: "Legume" },
+            { qty: "4x", name: "Ovo" }
+          ]
+        },
+        "Torta de Carne": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "4x", name: "Carne" },
+            { qty: "6x", name: "Massa" },
+            { qty: "2x", name: "Açúcar" },
+            { qty: "2x", name: "Azeite" }
+          ]
+        },
+        "Panqueca de Mel": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "5x", name: "Massa" },
+            { qty: "2x", name: "Mel de Cozinha" },
+            { qty: "2x", name: "Ovo" },
+            { qty: "3x", name: "Leite" }
+          ]
+        },
+        "Salsicha Cozida": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "6x", name: "Carne" },
+            { qty: "2x", name: "Sal" },
+            { qty: "1x", name: "Cebola" },
+            { qty: "2x", name: "Pimenta" }
+          ]
+        },
+        "Cuscuz": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "5x", name: "Massa de Teff" },
+            { qty: "3x", name: "Legume" },
+            { qty: "2x", name: "Noz-moscada" },
+            { qty: "2x", name: "Carne" }
+          ]
+        },
+        "Sanduíche de Teff": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Pão de Teff" },
+            { qty: "1x", name: "Escorpião Grelhado" },
+            { qty: "1x", name: "Molho Vermelho" },
+            { qty: "1x", name: "Carne" }
+          ]
+        },
+        "Ensopado de Escorpião": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "3x", name: "Carne de Escorpião" },
+            { qty: "2x", name: "Pimenta" },
+            { qty: "2x", name: "Leite" },
+            { qty: "2x", name: "Água Mineral" }
+          ]
+        },
+        "Chá de Tâmara": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "5x", name: "Tâmara" },
+            { qty: "2x", name: "Mel de Cozinha" },
+            { qty: "2x", name: "Água Mineral" },
+            { qty: "1x", name: "Noz-moscada" }
+          ]
+        },
+        "Bife de Rei da Selva": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "4x", name: "Carne de Leão" },
+            { qty: "2x", name: "Noz-moscada" },
+            { qty: "2x", name: "Molho Vermelho" },
+            { qty: "2x", name: "Azeite" }
+          ]
+        },
+        "Salada de Frutos do Mar": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "2x", name: "Molusco / Crustáceo" },
+            { qty: "4x", name: "Legume" },
+            { qty: "2x", name: "Vinagre" },
+            { qty: "2x", name: "Molho Branco" }
+          ]
+        },
+        "Espeto de Frutos do Mar": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "2x", name: "Molusco / Crustáceo" },
+            { qty: "3x", name: "Legume" },
+            { qty: "2x", name: "Manteiga" },
+            { qty: "2x", name: "Vinho de Cozinha" }
+          ]
+        },
+        "Peixe Frito": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Peixe Fresco" },
+            { qty: "3x", name: "Farinha" },
+            { qty: "2x", name: "Óleo de Fritura" }
+          ]
+        },
+        "Arroz Frito com Frutos do Mar": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "2x", name: "Frutos do Mar" },
+            { qty: "4x", name: "Grão" },
+            { qty: "2x", name: "Molho Vermelho" },
+            { qty: "2x", name: "Azeite" }
+          ]
+        },
+        "Salada de Figo / Frutas": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "5x", name: "Figo" },
+            { qty: "2x", name: "Vinagre" },
+            { qty: "2x", name: "Açúcar" },
+            { qty: "2x", name: "Vinho de Cozinha" }
+          ]
+        },
+        "Bife de Cordeiro": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "5x", name: "Carne" },
+            { qty: "2x", name: "Molho Vermelho" },
+            { qty: "2x", name: "Sal" },
+            { qty: "2x", name: "Vinho de Cozinha" }
+          ]
+        },
+        "Pão de Coco / Frutas": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "5x", name: "Massa" },
+            { qty: "3x", name: "Coco" },
+            { qty: "2x", name: "Leite" },
+            { qty: "2x", name: "Ovo" }
+          ]
+        },
+        "Chá de Arco-Íris": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "4x", name: "Fruta" },
+            { qty: "3x", name: "Mel de Cozinha" },
+            { qty: "5x", name: "Água Mineral" },
+            { qty: "2x", name: "Flor / Erva" }
+          ]
+        },
+        "Refeição de Balenos": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Peixe Defumado" },
+            { qty: "1x", name: "Croquete de Carne" },
+            { qty: "2x", name: "Queijo Gratinado" },
+            { qty: "2x", name: "Salteado de Legumes" },
+            { qty: "2x", name: "Cerveja" }
+          ]
+        },
+        "Refeição de Serendia": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Sanduíche de Presunto" },
+            { qty: "1x", name: "Torta de Carne" },
+            { qty: "1x", name: "Panqueca de Mel" },
+            { qty: "2x", name: "Vinho de Frutas" },
+            { qty: "2x", name: "Salsicha Cozida" }
+          ]
+        },
+        "Refeição de Valência": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Cuscuz" },
+            { qty: "1x", name: "Sanduíche de Teff" },
+            { qty: "1x", name: "Ensopado de Escorpião" },
+            { qty: "2x", name: "Chá de Tâmara" },
+            { qty: "2x", name: "Bife de Rei da Selva" }
+          ]
+        },
+        "Refeição de Margoria": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Salada de Frutos do Mar" },
+            { qty: "1x", name: "Espeto de Frutos do Mar" },
+            { qty: "2x", name: "Peixe Frito" },
+            { qty: "2x", name: "Arroz Frito com Frutos do Mar" }
+          ]
+        },
+        "Refeição de Kamasylvia": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Salada de Figo / Frutas" },
+            { qty: "1x", name: "Bife de Cordeiro" },
+            { qty: "2x", name: "Pão de Coco / Frutas" },
+            { qty: "2x", name: "Chá de Arco-Íris" }
+          ]
+        },
+        "Ração de Combate de Cavaleiro": {
+          buy: "Mercado Central",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "1x", name: "Croquete de Carne" },
+            { qty: "1x", name: "Sanduíche de Presunto" },
+            { qty: "1x", name: "Salsicha Cozida" },
+            { qty: "1x", name: "Vinho de Frutas Escuras" }
+          ]
+        },
+
+        /* --- ALQUIMIA INTERMEDIÁRIA: REAGENTES, SANGUES E ÓLEOS --- */
+        "Reagente Líquido Claro": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Água Purificada" },
+            { qty: "1x", name: "Sal" },
+            { qty: "1x", name: "Erva Selvagem" },
+            { qty: "1x", name: "Azaleia Prateada" }
+          ]
+        },
+        "Reagente em Pó Puro": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Água Purificada" },
+            { qty: "1x", name: "Açúcar" },
+            { qty: "1x", name: "Erva Selvagem" },
+            { qty: "1x", name: "Azaleia Prateada" }
+          ]
+        },
+        "Sangue de Palhaço": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Reagente Líquido Claro" },
+            { qty: "2x", name: "Sangue de Lobo" },
+            { qty: "1x", name: "Pó da Escuridão" },
+            { qty: "1x", name: "Nó de Árvore Espiritual" }
+          ]
+        },
+        "Sangue de Sábio": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Reagente Líquido Claro" },
+            { qty: "2x", name: "Sangue de Raposa" },
+            { qty: "1x", name: "Galho de Monge" },
+            { qty: "1x", name: "Vestígio da Natureza" }
+          ]
+        },
+        "Sangue de Pecador": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Reagente Líquido Claro" },
+            { qty: "2x", name: "Sangue de Cervo" },
+            { qty: "1x", name: "Pó de Chama" },
+            { qty: "1x", name: "Galho Sangrento" }
+          ]
+        },
+        "Sangue de Tirano": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Reagente em Pó Puro" },
+            { qty: "2x", name: "Sangue de Urso" },
+            { qty: "1x", name: "Galho de Monge" },
+            { qty: "1x", name: "Vestígio da Natureza" }
+          ]
+        },
+        "Sangue de Lenda": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Reagente em Pó Puro" },
+            { qty: "2x", name: "Sangue de Lagarto" },
+            { qty: "1x", name: "Folha de Espírito" },
+            { qty: "1x", name: "Vestígio da Natureza" }
+          ]
+        },
+        "Óleo de Fúria": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Tirano" },
+            { qty: "1x", name: "Fruta da Natureza" },
+            { qty: "1x", name: "Pó de Chama" },
+            { qty: "1x", name: "Vestígio da Natureza" }
+          ]
+        },
+        "Óleo de Corrupção": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Tirano" },
+            { qty: "1x", name: "Fruta da Natureza" },
+            { qty: "1x", name: "Pó da Escuridão" },
+            { qty: "1x", name: "Vestígio da Natureza" }
+          ]
+        },
+        "Óleo de Tempestade": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Tirano" },
+            { qty: "1x", name: "Fruta da Natureza" },
+            { qty: "1x", name: "Pó do Tempo" },
+            { qty: "1x", name: "Vestígio da Natureza" }
+          ]
+        },
+        "Óleo de Regeneração": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Lenda" },
+            { qty: "1x", name: "Fruta da Natureza" },
+            { qty: "1x", name: "Pó da Terra" },
+            { qty: "1x", name: "Vestígio da Natureza" }
+          ]
+        },
+        "Óleo de Tranquilidade": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Sábio" },
+            { qty: "1x", name: "Fruta da Natureza" },
+            { qty: "1x", name: "Pó da Terra" },
+            { qty: "1x", name: "Vestígio da Natureza" }
+          ]
+        },
+
+        /* --- ALQUIMIA INTERMEDIÁRIA: ELIXIRES --- */
+        "Elixir da Experiência": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Palhaço" },
+            { qty: "2x", name: "Seiva de Pinheiro" },
+            { qty: "5x", name: "Erva Seca" },
+            { qty: "4x", name: "Pó de Chama" }
+          ]
+        },
+        "Elixir da Fúria": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          refId: 15,
+          ingredients: [
+            { qty: "1x", name: "Sangue de Anão" },
+            { qty: "4x", name: "Seiva de Freixo" },
+            { qty: "3x", name: "Água Purificada" },
+            { qty: "4x", name: "Pó de Chama" },
+            { qty: "1x", name: "Sangue de Tirano" }
+          ]
+        },
+        "Elixir da Vontade": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Sábio" },
+            { qty: "5x", name: "Seiva de Bordo" },
+            { qty: "4x", name: "Erva-do-amanhecer" },
+            { qty: "3x", name: "Água Purificada" }
+          ]
+        },
+        "Elixir do Treinamento": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Pecador" },
+            { qty: "4x", name: "Seiva de Bétula" },
+            { qty: "5x", name: "Erva-prata" },
+            { qty: "3x", name: "Água Purificada" }
+          ]
+        },
+        "Elixir do Golpe Fatal": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Óleo de Fúria" },
+            { qty: "5x", name: "Erva-do-amanhecer" },
+            { qty: "4x", name: "Seiva de Cedro" },
+            { qty: "2x", name: "Vestígio da Natureza" }
+          ]
+        },
+        "Elixir da Perfuração": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Óleo de Corrupção" },
+            { qty: "5x", name: "Seiva de Pinheiro" },
+            { qty: "4x", name: "Erva-prata" },
+            { qty: "2x", name: "Vestígio da Natureza" }
+          ]
+        },
+        "Elixir da Destruição": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Óleo de Tempestade" },
+            { qty: "5x", name: "Erva Seca" },
+            { qty: "4x", name: "Seiva de Bétula" },
+            { qty: "2x", name: "Vestígio da Natureza" }
+          ]
+        },
+        "Elixir da Agilidade": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Sábio" },
+            { qty: "5x", name: "Seiva de Bétula" },
+            { qty: "4x", name: "Erva-prata" },
+            { qty: "3x", name: "Água Purificada" }
+          ]
+        },
+        "Elixir do Trabalhador": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Pecador" },
+            { qty: "6x", name: "Seiva de Freixo" },
+            { qty: "4x", name: "Azaleia Prateada" },
+            { qty: "2x", name: "Pó de Chama" }
+          ]
+        },
+        "Elixir do Tempo": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Sábio" },
+            { qty: "5x", name: "Seiva de Bordo" },
+            { qty: "5x", name: "Cogumelo da Fortuna" },
+            { qty: "2x", name: "Pó do Tempo" }
+          ]
+        },
+        "Elixir da Mão de Ouro": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Palhaço" },
+            { qty: "5x", name: "Seiva de Pinheiro" },
+            { qty: "5x", name: "Erva-do-amanhecer" },
+            { qty: "2x", name: "Pó da Escuridão" }
+          ]
+        },
+        "Elixir da Frenesi": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Óleo de Corrupção" },
+            { qty: "5x", name: "Seiva de Cedro" },
+            { qty: "2x", name: "Vestígio da Natureza" },
+            { qty: "5x", name: "Cogumelo Fantasma" }
+          ]
+        },
+        "Elixir da Ruína": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Óleo de Fúria" },
+            { qty: "5x", name: "Seiva de Pinheiro" },
+            { qty: "2x", name: "Vestígio da Natureza" },
+            { qty: "5x", name: "Cogumelo do Céu" }
+          ]
+        },
+        "Elixir da Drenagem": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Tirano" },
+            { qty: "5x", name: "Seiva de Bétula" },
+            { qty: "4x", name: "Erva Seca" }
+          ]
+        },
+        "Elixir do Assassino": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Óleo de Tempestade" },
+            { qty: "5x", name: "Seiva de Bordo" },
+            { qty: "2x", name: "Vestígio da Natureza" },
+            { qty: "5x", name: "Cogumelo" }
+          ]
+        },
+        "Elixir de Proteção": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Reagente Líquido Claro" },
+            { qty: "5x", name: "Seiva de Freixo" },
+            { qty: "3x", name: "Água Purificada" },
+            { qty: "2x", name: "Sangue de Cervo" }
+          ]
+        },
+        "Elixir de Concentração": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Reagente Líquido Claro" },
+            { qty: "2x", name: "Sangue de Urso" },
+            { qty: "3x", name: "Erva Selvagem" },
+            { qty: "3x", name: "Água Purificada" }
+          ]
+        },
+        "Elixir de Sangue de Pedra": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Palhaço" },
+            { qty: "4x", name: "Seiva de Bordo" },
+            { qty: "3x", name: "Água Purificada" },
+            { qty: "2x", name: "Pó da Terra" }
+          ]
+        },
+        "Elixir de Caça aos Kamasylvia": {
+          buy: "Mercado Central",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Sangue de Pecador" },
+            { qty: "4x", name: "Seiva de Pinheiro" },
+            { qty: "4x", name: "Pó de Pedra Negra" },
+            { qty: "3x", name: "Vestígio da Natureza" }
+          ]
+        }
+      };
+
+      /* ========================================================================
+         BASE DE DADOS DOS 15 CONSUMÍVEIS PRINCIPAIS
+         ======================================================================== */
+      const RECIPES = [
+        {
+          id: 1,
+          name: "Refeição de Cron Simples",
+          profession: "Culinária",
+          use: "Combate PvE (Grind padrão)",
+          effects: "PA vs Monstros +30, EXP Combate +20%, EXP Habilidade +10%, Vel. Ataque/Conjuração/Crítico +2, HP Máx +150, Peso +100 LT, Recup. HP ao acertar +2",
+          method: "Culinária Simples (L)",
+          ingredients: [
+            { qty: "1x", name: "Tempero de Cron" },
+            { qty: "1x", name: "Refeição de Balenos" },
+            { qty: "1x", name: "Refeição de Serendia" },
+            { qty: "1x", name: "Refeição de Valência" }
+          ]
+        },
+        {
+          id: 2,
+          name: "Refeição de Cron de Frutos do Mar",
+          profession: "Culinária",
+          use: "Profissões (Life Skill)",
+          effects: "EXP Vida +10%, Maestria Vida +25, Vel. Coleta/Pesca/Movimento +2, Tempo de Culinária/Alquimia -0,6s, Peso +100 LT",
+          method: "Culinária Simples (L)",
+          ingredients: [
+            { qty: "1x", name: "Tempero de Cron" },
+            { qty: "1x", name: "Refeição de Balenos" },
+            { qty: "1x", name: "Refeição de Margoria" },
+            { qty: "1x", name: "Chá de Sute" }
+          ]
+        },
+        {
+          id: 3,
+          name: "Refeição de Cron Requintada",
+          profession: "Culinária",
+          use: "Combate PvP e Dano Crítico",
+          effects: "Todo PA +8, Toda Precisão +15, Dano Crítico +5%, Dano Ataque pelas Costas +5%, Vel. Ataque/Conjuração/Crítico +2, HP Máx +150, Todas Resistências +4%",
+          method: "Culinária Simples (L)",
+          ingredients: [
+            { qty: "1x", name: "Tempero de Cron" },
+            { qty: "1x", name: "Refeição de Valência" },
+            { qty: "1x", name: "Refeição de Kamasylvia" },
+            { qty: "1x", name: "Ração de Combate de Cavaleiro" }
+          ]
+        },
+        {
+          id: 4,
+          name: "Cerveja",
+          profession: "Culinária",
+          use: "Recuperar vigor de Trabalhadores",
+          effects: "Recupera +2 de Vigor de Trabalhadores instantaneamente",
+          method: "Bancada de Culinária",
+          ingredients: SUB_RECIPES["Cerveja"].ingredients
+        },
+        {
+          id: 5,
+          name: "Carne de Ave Grelhada",
+          profession: "Culinária",
+          use: "Recuperar vigor de Trabalhadores",
+          effects: "Recupera +3 de Vigor de Trabalhadores instantaneamente",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "2x", name: "Carne de Frango" },
+            { qty: "6x", name: "Óleo de Cozinha" },
+            { qty: "2x", name: "Vinho de Cozinha" },
+            { qty: "1x", name: "Sal" }
+          ]
+        },
+        {
+          id: 6,
+          name: "Ração Boa",
+          profession: "Culinária",
+          use: "Alimentar Bichinhos de Estimação (Pets)",
+          effects: "Recupera +40 de Saciedade dos Pets",
+          method: "Bancada de Culinária",
+          ingredients: [
+            { qty: "6x", name: "Carne", note: "(Qualquer carne comum)" },
+            { qty: "4x", name: "Farinha" },
+            { qty: "3x", name: "Água Mineral" },
+            { qty: "1x", name: "Peixe Fresco", note: "(ou 2x Peixe Seco)" },
+            { qty: "2x", name: "Peixe Seco", note: "(alternativa ao Peixe Fresco)" }
+          ]
+        },
+        {
+          id: 7,
+          name: "Fármaco da Fera",
+          profession: "Alquimia",
+          use: "Grind PvE (EXP, sobrevivência e dano)",
+          effects: "Dano vs Monstros +15, Red. Dano vs Monstros +10, EXP Combate +20%, EXP Habilidade +10%, Recup. HP +2 ao acertar, Peso +100 LT",
+          method: "Alquimia Simples (L)",
+          ingredients: [
+            { qty: "1x", name: "Lágrima da Lua do Anoitecer" },
+            { qty: "3x", name: "Elixir da Experiência" },
+            { qty: "3x", name: "Elixir da Fúria" },
+            { qty: "3x", name: "Elixir da Vontade" },
+            { qty: "3x", name: "Elixir do Treinamento" }
+          ]
+        },
+        {
+          id: 8,
+          name: "Fármaco do Gigante",
+          profession: "Alquimia",
+          use: "PvP e PvE (Dano Especial e Crítico)",
+          effects: "Dano Especial +10%, HP Máx +150, Vigor Máx +100, Todo Ataque Especial +10%, Resistência a Agarrão/Derrubada +10%",
+          method: "Alquimia Simples (L)",
+          ingredients: [
+            { qty: "1x", name: "Lágrima da Lua do Anoitecer" },
+            { qty: "3x", name: "Elixir do Golpe Fatal" },
+            { qty: "3x", name: "Elixir da Perfuração" },
+            { qty: "3x", name: "Elixir da Destruição" },
+            { qty: "3x", name: "Elixir da Agilidade" }
+          ]
+        },
+        {
+          id: 9,
+          name: "Fármaco da Verdura",
+          profession: "Alquimia",
+          use: "Profissões (Velocidade e EXP de Vida)",
+          effects: "EXP Vida +20%, Vel. Coleta/Pesca/Movimento +3, Tempo de Culinária/Alquimia -1s, Sucesso Processamento +10%, Peso +100 LT",
+          method: "Alquimia Simples (L)",
+          ingredients: [
+            { qty: "1x", name: "Lágrima da Lua do Anoitecer" },
+            { qty: "3x", name: "Elixir do Trabalhador" },
+            { qty: "3x", name: "Elixir do Tempo" },
+            { qty: "3x", name: "Elixir da Agilidade" },
+            { qty: "3x", name: "Elixir da Mão de Ouro" }
+          ]
+        },
+        {
+          id: 10,
+          name: "Fármaco da Frenesi",
+          profession: "Alquimia",
+          use: "Grind Endgame (PA vs Monstros + Cura)",
+          effects: "PA vs Monstros +30, Toda Precisão +20, Recup. HP +3 ao acertar, Dano Crítico +5%, Toda Defesa -15",
+          method: "Alquimia Simples (L)",
+          ingredients: [
+            { qty: "1x", name: "Lágrima da Lua do Anoitecer" },
+            { qty: "3x", name: "Elixir da Frenesi" },
+            { qty: "3x", name: "Elixir da Ruína" },
+            { qty: "3x", name: "Elixir da Drenagem" }
+          ]
+        },
+        {
+          id: 11,
+          name: "Elixir da Harmonia",
+          profession: "Alquimia",
+          use: "Grind Endgame (Substitui rotação de elixires)",
+          effects: "Unifica os bônus de toda a rotação de elixires — PA vs Monstros/Raça, Dano Crítico, Ataque pelas Costas, Precisão, Redução de Dano, HP/MP por acerto e HP Máx",
+          method: "Alquimia Simples (L)",
+          ingredients: [
+            { qty: "1x", name: "Lágrima da Lua do Anoitecer" },
+            { qty: "1x", name: "Elixir da Fúria" },
+            { qty: "1x", name: "Elixir da Vontade" },
+            { qty: "1x", name: "Elixir da Perfuração" },
+            { qty: "1x", name: "Elixir da Ruína" },
+            { qty: "1x", name: "Elixir da Drenagem" },
+            { qty: "1x", name: "Elixir do Assassino" },
+            { qty: "1x", name: "Elixir de Proteção" },
+            { qty: "1x", name: "Elixir de Concentração" },
+            { qty: "1x", name: "Elixir de Sangue de Pedra" },
+            { qty: "[Opcional]", name: "Elixir de Caça aos Kamasylvia" }
+          ]
+        },
+        {
+          id: 12,
+          name: "Perfume da Coragem",
+          profession: "Alquimia",
+          use: "Buff ofensivo máximo (+20 PA e Velocidade)",
+          effects: "Todo PA +20, Vel. Ataque/Conjuração/Movimento +5, HP Máx +200 por 20 min",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Óleo de Tempestade" },
+            { qty: "2x", name: "Fruta da Natureza" },
+            { qty: "5x", name: "Pó de Chama" },
+            { qty: "5x", name: "Erva-do-amanhecer" },
+            { qty: "5x", name: "Erva Seca" }
+          ]
+        },
+        {
+          id: 13,
+          name: "Elixir Espiritual de Khalk",
+          profession: "Alquimia",
+          use: "Buff defensivo e mobilidade (Endgame/PvP)",
+          effects: "Toda Red. Dano +15, HP Máx +250, Vigor Máx +100, Vel. Movimento +5, Resistência a CC +10% por 20 min",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Pele de Khalk Fujão" },
+            { qty: "1x", name: "Óleo de Regeneração" },
+            { qty: "4x", name: "Fruta da Natureza" },
+            { qty: "10x", name: "Pó da Escuridão" },
+            { qty: "10x", name: "Folha de Espírito" }
+          ]
+        },
+        {
+          id: 14,
+          name: "Perfume de Espírito",
+          profession: "Alquimia",
+          use: "Recuperação de MP/WP/SP e Crítico",
+          effects: "Recup. MP/WP/SP +3 por acerto, Golpe Crítico +5, Vel. Ataque/Conjuração +5 por 20 min",
+          method: "Bancada de Alquimia",
+          ingredients: [
+            { qty: "1x", name: "Óleo de Tranquilidade" },
+            { qty: "2x", name: "Fruta da Natureza" },
+            { qty: "5x", name: "Folha de Espírito" },
+            { qty: "5x", name: "Pó do Tempo" },
+            { qty: "5x", name: "Erva-prata" }
+          ]
+        },
+        {
+          id: 15,
+          name: "Elixir da Fúria",
+          profession: "Alquimia",
+          use: "Base de rotações de grupo e Fármacos",
+          effects: "Todo PA +8 / +12 (Grau Azul) por 5–8 min",
+          method: "Bancada de Alquimia",
+          ingredients: SUB_RECIPES["Elixir da Fúria"].ingredients
+        }
+      ];
+
+      /* ========================================================================
+         RESOLUÇÃO RECURSIVA DE ÁRVORES
+         ======================================================================== */
+      function resolveIngredients(list, visited) {
+        const seen = visited || new Set();
+        return list.map(function (ing) {
+          const sub = SUB_RECIPES[ing.name];
+          const node = {
+            qty: ing.qty || "",
+            name: ing.name,
+            note: ing.note || "",
+            loc: "",
+            refId: sub && sub.refId ? sub.refId : null,
+            children: []
+          };
+
+          if (sub && !seen.has(ing.name)) {
+            const nextSeen = new Set(seen);
+            nextSeen.add(ing.name);
+            node.loc = "Compra: " + sub.buy + " | Receita: " + sub.method;
+            node.children = resolveIngredients(sub.ingredients, nextSeen);
+          } else {
+            node.loc = RAW_LOCS[ing.name] || "Compra: Mercado Central / Coleta";
+          }
+          return node;
+        });
+      }
+
+      // Pré-calcula a árvore completa de cada um dos 15 consumíveis
+      RECIPES.forEach(function (r) {
+        r.tree = resolveIngredients(r.ingredients, new Set([r.name]));
+      });
+
+      /* ========================================================================
+         ESTADO E ELEMENTOS DO DOM
+         ======================================================================== */
+      let currentFilter = "all";
+      let currentQuery = "";
+      let toastTimer = null;
+
+      const tableBody = document.getElementById("tableBody");
+      const cardsContainer = document.getElementById("cardsContainer");
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      const resultsBar = document.getElementById("resultsBar");
+      const btnTop = document.getElementById("btnTop");
+      const toastEl = document.getElementById("toast");
+
+      /* ========================================================================
+         UTILITÁRIOS
+         ======================================================================== */
+      function normalize(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2800);
+      }
+
+      function collectRecipeText(recipe) {
+        let bag = [
+          recipe.id,
+          recipe.name,
+          recipe.profession,
+          recipe.use,
+          recipe.effects,
+          recipe.method
+        ].join(" ");
+
+        function walk(nodes) {
+          if (!nodes) return;
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            bag += " " + (n.qty || "") + " " + (n.name || "") + " " + (n.note || "") + " " + (n.loc || "");
+            if (n.children && n.children.length) walk(n.children);
+          }
+        }
+        walk(recipe.tree);
+        return normalize(bag);
+      }
+
+      function nodeMatchesQuery(node, q) {
+        if (!q) return false;
+        const text = normalize((node.qty || "") + " " + (node.name || "") + " " + (node.note || "") + " " + (node.loc || ""));
+        return text.indexOf(q) !== -1;
+      }
+
+      function subtreeMatchesQuery(node, q) {
+        if (!q) return false;
+        if (nodeMatchesQuery(node, q)) return true;
+        if (!node.children || !node.children.length) return false;
+        for (let i = 0; i < node.children.length; i++) {
+          if (subtreeMatchesQuery(node.children[i], q)) return true;
+        }
+        return false;
+      }
+
+      function buildTreeHTML(nodes, depth, q) {
+        if (!nodes || !nodes.length) return "";
+        const level = depth || 0;
+        let html = '<ul class="tree-list">';
+        for (let i = 0; i < nodes.length; i++) {
+          const node = nodes[i];
+          const hasChildren = Boolean(node.children && node.children.length > 0);
+          const isDirectHit = Boolean(q && nodeMatchesQuery(node, q));
+          const hasDescendantHit = Boolean(q && hasChildren && subtreeMatchesQuery(node, q));
+
+          // Por padrão, recolhe sub-nós fabricáveis a partir do nível 1 para manter a leitura limpa;
+          // se houver busca ativa e o termo estiver neste ramo, expande automaticamente.
+          const startCollapsed = hasChildren && level >= 1 && !hasDescendantHit;
+
+          html += '<li class="tree-item' + (startCollapsed ? ' node-collapsed' : '') + '">';
+          html += '<div class="tree-node' + (hasChildren ? ' has-children' : '') + (isDirectHit ? ' search-hit' : '') + '">';
+          if (hasChildren) {
+            html += '<span class="node-toggle" aria-hidden="true">' + (startCollapsed ? '&#43;' : '&#8722;') + '</span>';
+          }
+          if (node.qty) {
+            html += '<span class="node-qty">' + escapeHtml(node.qty) + '</span>';
+          }
+          html += '<span>' + escapeHtml(node.name) + '</span>';
+          if (node.note) {
+            html += '<span class="node-note">' + escapeHtml(node.note) + '</span>';
+          }
+          if (node.loc) {
+            html += '<span class="node-loc">&#128205; ' + escapeHtml(node.loc) + '</span>';
+          }
+          if (node.refId) {
+            html += '<a href="#receita-' + node.refId + '" class="recipe-ref-link" data-goto="' + node.refId + '">Ver #' + node.refId + ' &#8599;</a>';
+          }
+          html += '</div>';
+          if (hasChildren) {
+            html += buildTreeHTML(node.children, level + 1, q);
+          }
+          html += '</li>';
+        }
+        html += '</ul>';
+        return html;
+      }
+
+      /* ========================================================================
+         RENDERIZAÇÃO
+         ======================================================================== */
+      function render() {
+        const q = normalize(currentQuery.trim());
+        const filtered = RECIPES.filter(function (item) {
+          const matchProf = currentFilter === "all" || item.profession === currentFilter;
+          const matchText = !q || collectRecipeText(item).indexOf(q) !== -1;
+          return matchProf && matchText;
+        });
+
+        // Status dos resultados
+        if (filtered.length === RECIPES.length) {
+          resultsBar.textContent = "Exibindo todos os " + RECIPES.length + " consumíveis.";
+        } else if (filtered.length === 0) {
+          resultsBar.textContent = "Nenhum consumível encontrado para os filtros aplicados.";
+        } else {
+          resultsBar.textContent = "Exibindo " + filtered.length + " de " + RECIPES.length + " consumíveis.";
+        }
+
+        // Tabela
+        if (filtered.length === 0) {
+          tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--text-muted);">Nenhum resultado encontrado. Tente limpar a busca ou alterar o filtro.</td></tr>';
+        } else {
+          tableBody.innerHTML = filtered.map(function (r) {
+            const isCook = r.profession === "Culinária";
+            const badgeClass = isCook ? "badge-cook" : "badge-alch";
+            const icon = isCook ? "&#127858;" : "&#9879;&#65039;";
+            return (
+              "<tr>" +
+                '<td class="col-num">' + r.id + "</td>" +
+                '<td class="col-name">' + escapeHtml(r.name) + "</td>" +
+                '<td><span class="badge ' + badgeClass + '">' + icon + " " + escapeHtml(r.profession) + "</span></td>" +
+                "<td>" + escapeHtml(r.use) + "</td>" +
+                '<td class="col-effects">' + escapeHtml(r.effects) + "</td>" +
+                '<td><a href="#receita-' + r.id + '" class="btn btn-sm" data-goto="' + r.id + '">Ver fluxograma &#8595;</a></td>' +
+              "</tr>"
+            );
+          }).join("");
+        }
+
+        // Cards de Fluxograma
+        if (filtered.length === 0) {
+          cardsContainer.innerHTML = '<div class="empty-state">Nenhum fluxograma corresponde à sua busca atual.</div>';
+        } else {
+          cardsContainer.innerHTML = filtered.map(function (r) {
+            const isCook = r.profession === "Culinária";
+            const cardType = isCook ? "cook-card" : "alch-card";
+            const badgeClass = isCook ? "badge-cook" : "badge-alch";
+            const icon = isCook ? "&#127858;" : "&#9879;&#65039;";
+            return (
+              '<article class="recipe-card ' + cardType + '" id="receita-' + r.id + '">' +
+                '<div class="card-header" data-toggle-card="' + r.id + '" title="Clique para expandir ou recolher">' +
+                  '<div class="card-header-left">' +
+                    '<div class="card-title-line">' +
+                      '<span class="chevron" aria-hidden="true">&#9662;</span>' +
+                      '<span class="card-num">#' + r.id + "</span>" +
+                      "<h3>" + escapeHtml(r.name) + "</h3>" +
+                      '<span class="badge ' + badgeClass + '">' + icon + " " + escapeHtml(r.profession) + "</span>" +
+                    "</div>" +
+                    '<div class="card-meta">' +
+                      "<span><strong>Método:</strong> " + escapeHtml(r.method) + "</span>" +
+                      "<span><strong>Uso:</strong> " + escapeHtml(r.use) + "</span>" +
+                    "</div>" +
+                    '<div class="effects-box"><strong>Efeitos:</strong> ' + escapeHtml(r.effects) + "</div>" +
+                  "</div>" +
+                  '<div class="card-actions">' +
+                    '<a href="#tabela-principal" class="btn btn-sm">&#8593; Tabela</a>' +
+                  "</div>" +
+                "</div>" +
+                '<div class="card-body">' +
+                  '<div class="tree-toolbar">' +
+                    '<div class="tree-root-title">' + icon + " " + escapeHtml(r.name) + "</div>" +
+                    '<div class="btn-group">' +
+                      '<button type="button" class="btn btn-sm" data-expand-tree="' + r.id + '">&#43; Expandir toda a árvore</button>' +
+                      '<button type="button" class="btn btn-sm" data-collapse-tree="' + r.id + '">&#8722; Recolher sub-nós</button>' +
+                    "</div>" +
+                  "</div>" +
+                  buildTreeHTML(r.tree, 0, q) +
+                "</div>" +
+              "</article>"
+            );
+          }).join("");
+        }
+      }
+
+      /* ========================================================================
+         NAVEGAÇÃO SUAVE E DESTAQUE DE RECEITA
+         ======================================================================== */
+      function setCardSubNodes(card, expand) {
+        if (!card) return;
+        card.querySelectorAll(".tree-item").forEach(function (item) {
+          const tog = item.querySelector(":scope > .tree-node > .node-toggle");
+          if (!tog) return;
+          if (expand) {
+            item.classList.remove("node-collapsed");
+            tog.innerHTML = "&#8722;";
+          } else {
+            item.classList.add("node-collapsed");
+            tog.innerHTML = "&#43;";
+          }
+        });
+      }
+
+      function goToRecipe(id) {
+        let card = document.getElementById("receita-" + id);
+
+        if (!card) {
+          currentFilter = "all";
+          currentQuery = "";
+          searchInput.value = "";
+          searchClear.style.display = "none";
+          document.querySelectorAll(".filter-btn").forEach(function (btn) {
+            btn.classList.toggle("active", btn.dataset.filter === "all");
+          });
+          render();
+          card = document.getElementById("receita-" + id);
+        }
+
+        if (!card) return;
+
+        card.classList.remove("collapsed");
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        card.classList.remove("highlight-pulse");
+        void card.offsetWidth;
+        card.classList.add("highlight-pulse");
+        setTimeout(function () {
+          card.classList.remove("highlight-pulse");
+        }, 2000);
+      }
+
+      /* ========================================================================
+         EVENTOS
+         ======================================================================== */
+      searchInput.addEventListener("input", function () {
+        currentQuery = searchInput.value;
+        searchClear.style.display = currentQuery ? "block" : "none";
+        render();
+      });
+
+      searchClear.addEventListener("click", function () {
+        currentQuery = "";
+        searchInput.value = "";
+        searchClear.style.display = "none";
+        searchInput.focus();
+        render();
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll(".filter-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          render();
+        });
+      });
+
+      document.getElementById("btnExpandAll").addEventListener("click", function () {
+        document.querySelectorAll(".recipe-card").forEach(function (c) {
+          c.classList.remove("collapsed");
+          setCardSubNodes(c, true);
+        });
+        showToast("Todos os fluxogramas e sub-receitas foram expandidos.");
+      });
+
+      document.getElementById("btnCollapseAll").addEventListener("click", function () {
+        document.querySelectorAll(".recipe-card").forEach(function (c) {
+          c.classList.add("collapsed");
+        });
+        showToast("Todos os fluxogramas foram recolhidos.");
+      });
+
+      // Delegação de cliques (links internos, botões da árvore, expandir card e sub-nós)
+      document.addEventListener("click", function (e) {
+        const gotoLink = e.target.closest("[data-goto]");
+        if (gotoLink) {
+          e.preventDefault();
+          e.stopPropagation();
+          goToRecipe(Number(gotoLink.dataset.goto));
+          return;
+        }
+
+        const expandTreeBtn = e.target.closest("[data-expand-tree]");
+        if (expandTreeBtn) {
+          const card = expandTreeBtn.closest(".recipe-card");
+          setCardSubNodes(card, true);
+          return;
+        }
+
+        const collapseTreeBtn = e.target.closest("[data-collapse-tree]");
+        if (collapseTreeBtn) {
+          const card = collapseTreeBtn.closest(".recipe-card");
+          setCardSubNodes(card, false);
+          return;
+        }
+
+        if (e.target.closest(".card-actions")) {
+          return;
+        }
+
+        const header = e.target.closest("[data-toggle-card]");
+        if (header) {
+          const card = header.closest(".recipe-card");
+          if (card) card.classList.toggle("collapsed");
+          return;
+        }
+
+        const treeNode = e.target.closest(".tree-node.has-children");
+        if (treeNode) {
+          const item = treeNode.closest(".tree-item");
+          if (item) {
+            const collapsed = item.classList.toggle("node-collapsed");
+            const tog = treeNode.querySelector(".node-toggle");
+            if (tog) tog.innerHTML = collapsed ? "&#43;" : "&#8722;";
+          }
+        }
+      });
+
+      // Botão flutuante Voltar ao Topo
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 360) {
+          btnTop.classList.add("visible");
+        } else {
+          btnTop.classList.remove("visible");
+        }
+      }, { passive: true });
+
+      // Botão seguro de download (Blob com outerHTML)
+      document.getElementById("btnDownload").addEventListener("click", function () {
+        try {
+          const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+          const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast("Arquivo index.html baixado com sucesso!");
+        } catch (err) {
+          showToast("Use Ctrl+S no navegador para salvar a página localmente.");
+        }
+      });
+
+      // Inicialização
+      render();
+    })();
+  </script>
+</body>
+</html>
